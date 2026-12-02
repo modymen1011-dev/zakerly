@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1D3F9A"/>
+  <path d="M96 0v512" stroke="#D4433A" stroke-width="10" opacity=".9"/>
+  <g stroke="#ffffff" stroke-opacity=".08" stroke-width="3">
+    <path d="M0 128h512M0 192h512M0 256h512M0 320h512M0 384h512"/>
+  </g>
+  <text x="280" y="350" font-family="Reem Kufi, Segoe UI, Tahoma, sans-serif" font-size="300" font-weight="700" fill="#ffffff" text-anchor="middle">ذ</text>
+  <rect x="150" y="372" width="260" height="34" rx="10" fill="#FFE45C"/>
+</svg>

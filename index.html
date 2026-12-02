@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ذاكرلي: مذاكرة لطلبة مدارس اللغات في مصر، مدرس ذكي وشرح صوتي وملخصات واختبارات.">
+<meta name="theme-color" content="#1D3F9A">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ذاكرلي">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ذاكرلي</title>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: a school copybook — blue-grid paper, red margin rule, blue-pen accent; side nav on desktop, bottom tab bar on phones */
+:root{
+  --paper:#F5F8FC; --card:#FFFFFF; --fg:#17202F; --muted:#5A6479; --line:#DCE3EF; --grid:rgba(27,58,140,.06);
+  --ink:#1D3F9A; --ink-soft:#E6ECFA; --margin:#D4433A; --hl:#FFE45C; --hl-fg:#3A3000;
+  --ok:#1F8A53; --ok-soft:#E3F5EA; --bad:#C2372F; --bad-soft:#FBE7E5;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F141E; --card:#161D2A; --fg:#E6EBF4; --muted:#98A2B6; --line:#263049; --grid:rgba(127,162,255,.05);
+  --ink:#86A6FF; --ink-soft:#1E2944; --margin:#FF6B5E; --hl:#E3C53A; --hl-fg:#1C1700;
+  --ok:#4CC783; --ok-soft:#14301F; --bad:#FF7A70; --bad-soft:#3A1A18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F141E; --card:#161D2A; --fg:#E6EBF4; --muted:#98A2B6; --line:#263049; --grid:rgba(127,162,255,.05);
+  --ink:#86A6FF; --ink-soft:#1E2944; --margin:#FF6B5E; --hl:#E3C53A; --hl-fg:#1C1700;
+  --ok:#4CC783; --ok-soft:#14301F; --bad:#FF7A70; --bad-soft:#3A1A18; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{background:var(--paper);color:var(--fg)}
+body{font-family:var(--body);font-size:15px;line-height:1.7;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.3;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:1160px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+
+/* nav */
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand-mark{width:40px;height:40px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:22px}
+.brand b{font-family:var(--display);font-size:24px;color:var(--ink)}
+.brand small{display:block;color:var(--muted);font-size:12px;margin-top:-4px}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--fg);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--ink-soft)}
+.nav a[aria-current="page"]{background:var(--ink);color:#fff}
+.nav svg{width:20px;height:20px;flex:none}
+.side-foot{margin-top:18px;padding:12px;border:1px dashed var(--line);border-radius:12px;font-size:13px;color:var(--muted)}
+.tabbar{display:none}
+
+/* common */
+.view{min-width:0;display:flex;flex-direction:column;gap:22px}
+.page-head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.page-head h1{font-size:30px}
+.page-head p{margin:4px 0 0;color:var(--muted)}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;min-width:0}
+.sheet.ruled{border-inline-end:3px solid var(--margin)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--ink);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--ink-soft)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+input[type=text],select,textarea{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:90px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row>.field{flex:1 1 180px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--ink-soft);color:var(--ink)}
+.tag.example{background:var(--hl);color:var(--hl-fg)}
+mark{background:var(--hl);color:var(--hl-fg);padding:0 3px;border-radius:3px}
+.notice{font-size:13px;color:var(--muted);background:var(--ink-soft);border-radius:10px;padding:10px 14px}
+.notice[data-kind="warn"]{background:var(--bad-soft);color:var(--bad)}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.hero h1{font-size:34px}
+.hero h1 .u{background:linear-gradient(transparent 60%,var(--hl) 60%);padding:0 4px}
+.ask-quick{display:flex;gap:8px;margin-top:16px}
+.ask-quick input{flex:1;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--display);font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.subject{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:start}
+.subject:hover{border-color:var(--ink)}
+.subject i{font-style:normal;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink);font-family:var(--display);font-size:16px;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.daily .opts{display:grid;gap:8px;margin-top:12px}
+
+/* notes */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.note-card{display:flex;flex-direction:column;gap:8px;text-align:start;background:var(--card);border:1px solid var(--line);border-inline-end:3px solid var(--margin);border-radius:12px;padding:16px;min-width:0}
+.note-card:hover{border-color:var(--ink);border-inline-end-color:var(--margin)}
+.note-card h3{font-size:18px}
+.note-card p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reader{display:flex;flex-direction:column;gap:12px}
+.prose{min-width:0;overflow-wrap:anywhere}
+.prose h4{font-family:var(--display);font-size:18px;margin:14px 0 4px;color:var(--ink)}
+.prose p{margin:6px 0}
+.prose ul,.prose ol{margin:6px 0;padding-inline-start:22px}
+.prose code{background:var(--ink-soft);color:var(--ink);padding:1px 6px;border-radius:5px;font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.prose strong{color:var(--ink)}
+
+/* tutor */
+.tutor{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:320px;max-height:60vh;overflow-y:auto;padding:4px}
+.msg{max-width:88%;padding:12px 16px;border-radius:14px;min-width:0}
+.msg.me{align-self:flex-start;background:var(--ink);color:#fff;border-end-start-radius:4px}
+.msg.me .prose strong{color:#fff}
+.msg.ai{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-end-end-radius:4px}
+.msg img{max-width:220px;border-radius:8px;display:block;margin-bottom:8px}
+.msg .who{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.composer{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.composer .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.composer textarea{min-height:64px}
+.attach{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.attach img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.modes{display:flex;flex-direction:column;gap:8px}
+.mode{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:start}
+.mode[aria-pressed="true"]{border-color:var(--ink);background:var(--ink-soft)}
+.mode b{display:block;font-size:14px}
+.mode span{font-size:12px;color:var(--muted)}
+.typing{color:var(--muted);font-size:14px}
+.say{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:600;margin-top:8px}
+.say:hover{border-color:var(--ink)}
+.say[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.voice-box{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:13px}
+.voice-box label{display:flex;align-items:center;gap:8px}
+
+/* quiz */
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress>div{height:100%;background:var(--ink);transition:width .3s}
+.q-text{font-size:19px;font-weight:600;margin:14px 0}
+.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt .k{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ink-soft);color:var(--ink);font-weight:700;font-size:13px}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.why{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--ink-soft);font-size:14px}
+.score{font-family:var(--display);font-size:54px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* cards */
+.flash{perspective:1200px;height:260px;cursor:pointer}
+.flash-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--ink-soft)}
+.face .big{font-family:var(--display);font-size:24px}
+.face small{color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){.flash-inner,.progress>div{transition:none}}
+
+/* phone */
+@media (max-width:820px){
+  .shell{grid-template-columns:minmax(0,1fr);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .side{display:none}
+  .tabbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:1px solid var(--line);
+    padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));justify-content:space-around}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:8px}
+  .tabbar a[aria-current="page"]{color:var(--ink);font-weight:700}
+  .tabbar svg{width:22px;height:22px}
+  .mobile-brand{display:flex!important}
+  .hero,.grid2,.tutor{grid-template-columns:minmax(0,1fr)}
+  .hero h1{font-size:28px}
+  .modes{flex-direction:row;overflow-x:auto}
+  .mode{flex:1 0 160px}
+}
+.mobile-brand{display:none;align-items:center;gap:10px}
+</style>
+
+<div class="shell" dir="rtl" lang="ar">
+  <aside class="side" aria-label="القائمة">
+    <div class="brand"><div class="brand-mark">ذ</div><div><b>ذاكرلي</b><small>لطلبة مدارس اللغات</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot" id="aiStatus">جاري تجهيز المدرس الذكي…</div>
+  </aside>
+
+  <main id="main" class="view"></main>
+</div>
+<nav class="tabbar" id="tabbar" dir="rtl" aria-label="القائمة"></nav>
+
+<script>
+(() => {
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("zk_"+k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("zk_"+k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- curriculum ---------- */
+const GRADES = [
+  {id:"p1",name:"أولى ابتدائي · Prim 1",stage:"p"},{id:"p2",name:"تانية ابتدائي · Prim 2",stage:"p"},{id:"p3",name:"تالتة ابتدائي · Prim 3",stage:"p"},
+  {id:"p4",name:"رابعة ابتدائي · Prim 4",stage:"p"},{id:"p5",name:"خامسة ابتدائي · Prim 5",stage:"p"},{id:"p6",name:"سادسة ابتدائي · Prim 6",stage:"p"},
+  {id:"m1",name:"أولى إعدادي · Prep 1",stage:"m"},{id:"m2",name:"تانية إعدادي · Prep 2",stage:"m"},{id:"m3",name:"تالتة إعدادي · Prep 3",stage:"m"},
+  {id:"s1",name:"أولى ثانوي · Sec 1",stage:"s"},{id:"s2",name:"تانية ثانوي · Sec 2",stage:"s"},{id:"s3",name:"تالتة ثانوي · Sec 3",stage:"s"}
+];
+/* medium: "en" = taught in English in language schools, "ar" = taught in Arabic, "fl" = foreign language subject */
+const SUBJ = {
+  ar:{n:"عربي",i:"ع",m:"ar"}, en:{n:"English",i:"En",m:"fl"}, math:{n:"Math",i:"√",m:"en"}, sci:{n:"Science",i:"⚗",m:"en"}, soc:{n:"دراسات",i:"د",m:"ar"},
+  phy:{n:"Physics",i:"F",m:"en"}, chem:{n:"Chemistry",i:"H₂O",m:"en"}, bio:{n:"Biology",i:"🧬",m:"en"}, ict:{n:"ICT",i:"</>",m:"en"},
+  hist:{n:"تاريخ",i:"ت",m:"ar"}, geo:{n:"جغرافيا",i:"ج",m:"ar"}, phil:{n:"فلسفة ومنطق",i:"ف",m:"ar"},
+  fr:{n:"Français",i:"Fr",m:"fl"}, de:{n:"Deutsch",i:"De",m:"fl"}
+};
+const STAGE_SUBJ = {p:["en","math","sci","ar","soc","ict","fr","de"], m:["en","math","sci","ar","soc","ict","fr","de"], s:["en","math","phy","chem","bio","ar","hist","geo","phil","fr","de"]};
+const LANG_NAME = {en:"English",fr:"French",de:"German"};
+const subjectsFor = g => STAGE_SUBJ[(GRADES.find(x=>x.id===g)||GRADES[6]).stage];
+const gradeName = g => (GRADES.find(x=>x.id===g)||{}).name || "";
+
+/* ---------- example library (marked as examples) ---------- */
+const EXAMPLE_NOTES = [
+  {id:"n1",subj:"phy",grade:"Sec 1",title:"Newton's Second Law",example:true,
+   body:"### الفكرة\nلما **resultant force** تأثر على جسم، بتديله **acceleration** في نفس اتجاهها.\n### The Law\n- `F = m × a`\n- F = resultant force, unit: newton (N)\n- m = mass, unit: kg\n- a = acceleration, unit: m/s²\n### Solved example\nA body of mass 2 kg is acted on by a resultant force of 10 N. Find its acceleration.\n- a = F ÷ m = 10 ÷ 2 = **5 m/s²**\n### خلي بالك\n- 1 N = 1 kg·m/s²\n- لو الـ resultant force بصفر، الجسم يفضل ساكن أو يتحرك بـ uniform velocity (ده Newton's first law).",
+   cards:[["Newton's second law?","F = m × a"],["Unit of force?","newton (N) = kg·m/s²"],["F = 10 N, m = 2 kg. a = ?","5 m/s²"]]},
+  {id:"n2",subj:"math",grade:"Sec 1",title:"Solving Quadratic Equations (General Formula)",example:true,
+   body:"### General form\n`ax² + bx + c = 0` where a ≠ 0\n### The general formula\n`x = (−b ± √(b² − 4ac)) ÷ 2a`\n### The discriminant b² − 4ac\n- **positive**: two different real roots\n- **zero**: two equal real roots\n- **negative**: no real roots (two complex roots)\n### Example\n`x² − 5x + 6 = 0` → a = 1, b = −5, c = 6\n- discriminant = 25 − 24 = 1\n- x = (5 ± 1) ÷ 2 → **x = 3 or x = 2**\n### خلي بالك\nأكتر غلطة: الطالب ينسى إشارة b. لو b = −5 يبقى −b = +5.",
+   cards:[["The general formula?","x = (−b ± √(b² − 4ac)) ÷ 2a"],["Negative discriminant means?","No real roots"],["Roots of x² − 5x + 6 = 0?","2 and 3"]]},
+  {id:"n3",subj:"en",grade:"Prep 2",title:"Present Perfect",example:true,
+   body:"### Form\n`have / has + past participle (p.p.)`\n- I **have finished** my homework.\n- She **has visited** Luxor.\n### بنستخدمه إمتى؟\n- حدث خلص وأثره لسه موجود\n- حدث بدأ في الماضي ومستمر مع **since / for**\n### since vs for\n- **since** + نقطة بداية: since 2020, since Monday\n- **for** + مدة: for two years, for an hour\n### Key words\njust – already – yet – ever – never – recently",
+   cards:[["Present Perfect form?","have / has + p.p."],["since ولا for: ___ three years","for"],["since ولا for: ___ 2019","since"]]},
+  {id:"n4",subj:"sci",grade:"Prep 1",title:"Plant Cell vs Animal Cell",example:true,
+   body:"### Common parts\n- **Cell membrane**: controls what enters and leaves the cell\n- **Cytoplasm**: jelly-like material where the organelles are found\n- **Nucleus**: controls all cell activities\n- **Mitochondria**: the powerhouse of the cell (cellular respiration)\n### Only in the plant cell\n- **Cell wall** made of cellulose\n- **Chloroplasts** containing chlorophyll (photosynthesis)\n- **One large vacuole**\n### خلي بالك\nالـ animal cell فيها **small vacuoles** ومفيهاش cell wall ولا chloroplasts.",
+   cards:[["Organelle of photosynthesis?","Chloroplasts"],["Powerhouse of the cell?","Mitochondria"],["Found only in plant cells and made of cellulose?","Cell wall"]]},
+  {id:"n5",subj:"hist",grade:"Sec 2",title:"ثورة 1919",example:true,
+   body:"### السبب المباشر\nالإنجليز قبضوا على **سعد زغلول** وزملائه ونفوهم إلى **مالطة** في مارس 1919، بعد ما طالبوا بالسفر لمؤتمر الصلح يعرضوا قضية استقلال مصر.\n### ملامح الثورة\n- اشتركت فيها كل فئات الشعب: طلبة وعمال وفلاحين وموظفين\n- مشاركة واضحة للمرأة المصرية\n- شعار الوحدة الوطنية: الهلال مع الصليب\n### النتائج\n- **تصريح 28 فبراير 1922**: إنهاء الحماية البريطانية مع أربع تحفظات\n- **دستور 1923**",
+   cards:[["سنة ثورة سعد زغلول؟","1919"],["اتنفى سعد زغلول فين؟","مالطة"],["أهم نتيجتين للثورة؟","تصريح 28 فبراير 1922 ودستور 1923"]]}
+];
+const SAMPLE_QUIZ = {subj:"mix",topic:"أسئلة على الملخصات",example:true,questions:[
+  {q:"A body of mass 4 kg is acted on by a resultant force of 20 N. Its acceleration equals:",options:["80 m/s²","5 m/s²","16 m/s²","0.2 m/s²"],answer:1,why:"a = F ÷ m = 20 ÷ 4 = 5 m/s²"},
+  {q:"If the discriminant of a quadratic equation is negative, the equation has:",options:["two equal roots","two different real roots","no real roots","only one root"],answer:2,why:"الـ discriminant السالب معناه إن الجذر التربيعي مش real، فمفيش real roots."},
+  {q:"She has lived in Cairo ___ five years.",options:["since","for","ago","yet"],answer:1,why:"five years مدة زمنية، فبنستخدم for."},
+  {q:"The organelle responsible for photosynthesis is the:",options:["nucleus","mitochondria","chloroplast","cell membrane"],answer:2,why:"الـ chloroplasts فيها chlorophyll اللي بيمتص ضوء الشمس."},
+  {q:"من نتائج ثورة 1919:",options:["تأميم قناة السويس","تصريح 28 فبراير 1922","معاهدة 1936 فورًا","قيام الجمهورية"],answer:1,why:"تصريح 28 فبراير 1922 أنهى الحماية البريطانية، وبعده صدر دستور 1923."}
+]};
+
+/* ---------- state ---------- */
+const today = () => new Date().toISOString().slice(0,10);
+const S = {
+  grade: store.get("grade","s1"),
+  lang: store.get("lang","mix"),
+  autoSay: store.get("autoSay", false),
+  rate: store.get("rate", 1),
+  xp: store.get("xp",0),
+  streak: store.get("streak",0),
+  last: store.get("last",""),
+  userNotes: store.get("notes",[]),
+  known: store.get("known",{}),
+  noteFilter: "all",
+  openNote: null,
+  tutorSubj: null,
+  mode: "explain",
+  turns: [],
+  quiz: null, qi: 0, qScore: 0, qAnswered: false,
+  deck: "n1", ci: 0, flipped: false,
+  dailyDone: store.get("dailyDone","")
+};
+function touchStreak(){
+  const t = today(); if (S.last === t) return;
+  const y = new Date(Date.now()-864e5).toISOString().slice(0,10);
+  S.streak = S.last === y ? S.streak + 1 : 1; S.last = t;
+  store.set("streak",S.streak); store.set("last",S.last);
+}
+function addXP(n){ S.xp += n; store.set("xp",S.xp); touchStreak(); const el=$("#xpVal"); if(el) el.textContent=S.xp; const st=$("#stVal"); if(st) st.textContent=S.streak; }
+const allNotes = () => [...S.userNotes, ...EXAMPLE_NOTES];
+
+/* ---------- voice: the browser's own speech, Arabic and English parts each in their own voice ---------- */
+const Voice = (() => {
+  const syn = window.speechSynthesis;
+  let voices = [], current = null;
+  const load = () => { try { voices = syn.getVoices() || []; } catch { voices = []; } };
+  if (syn) { load(); try { syn.addEventListener("voiceschanged", load); } catch {} }
+  const pick = lang => {
+    const prefs = lang === "ar" ? ["ar-eg","ar-sa","ar"] : ["en-us","en-gb","en"];
+    for (const p of prefs) { const v = voices.find(v => (v.lang||"").replace("_","-").toLowerCase().startsWith(p)); if (v) return v; }
+    return null;
+  };
+  function chunks(text){
+    const clean = String(text).replace(/[#*`=_>|]/g," ").replace(/\n+/g," . ").replace(/\s+/g," ").trim();
+    const runs = []; let cur = null;
+    for (const ch of clean) {
+      const t = /[؀-ۿ]/.test(ch) ? "ar" : /[A-Za-z]/.test(ch) ? "en" : null;
+      if (t && (!cur || cur.lang !== t)) { cur = {lang:t, text:""}; runs.push(cur); }
+      if (!cur) { cur = {lang:"ar", text:""}; runs.push(cur); }
+      cur.text += ch;
+    }
+    const out = [];
+    for (const r of runs) {
+      for (const piece of r.text.split(/(?<=[.!?؟،,؛:])\s+/)) {
+        if (/[\p{L}\p{N}]/u.test(piece)) out.push({lang:r.lang, text:piece.trim()});
+      }
+    }
+    return out;
+  }
+  function reset(){ if (current) { current.setAttribute("aria-pressed","false"); current.textContent = current.dataset.label; } current = null; }
+  function stop(){ try { syn && syn.cancel(); } catch {} reset(); }
+  function speak(text, btn){
+    stop();
+    if (!syn) return false;
+    const parts = chunks(text); if (!parts.length) return false;
+    current = btn || null;
+    if (btn) { btn.setAttribute("aria-pressed","true"); btn.textContent = "⏹ وقّف الصوت"; }
+    const mine = btn;
+    parts.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(p.text);
+      u.lang = p.lang === "ar" ? "ar-EG" : "en-US";
+      const v = pick(p.lang); if (v) u.voice = v;
+      u.rate = Number(S.rate) || 1;
+      if (i === parts.length - 1) { u.onend = u.onerror = () => { if (current === mine) reset(); }; }
+      syn.speak(u);
+    });
+    return true;
+  }
+  return { speak, stop, get ok(){ return !!syn; }, hasAr: () => !!pick("ar"), get current(){ return current; } };
+})();
+function sayButton(key, label){ return `<button class="say" type="button" data-say="${esc(key)}" data-label="${esc(label)}" aria-pressed="false">${esc(label)}</button>`; }
+function sayText(key){
+  const [kind, id] = key.split(":");
+  if (kind === "chat") return S.turns[+id]?.content || "";
+  if (kind === "note") { const n = allNotes().find(x => x.id === id); return n ? n.title + ". " + n.body : ""; }
+  if (kind === "card") { const n = allNotes().find(x => x.id === S.deck); const c = n?.cards[S.ci % n.cards.length]; return c ? (S.flipped ? c[1] : c[0]) : ""; }
+  if (kind === "q") { const q = S.quiz?.questions[S.qi]; return q ? q.q + ". " + q.options.join(". ") : ""; }
+  return "";
+}
+function toggleSay(btn){
+  if (Voice.current === btn) { Voice.stop(); return; }
+  if (!Voice.ok) { btn.textContent = "الصوت مش مدعوم في المتصفح ده"; return; }
+  Voice.speak(sayText(btn.dataset.say), btn);
+}
+
+/* language-school rules: which language the content and the explanation use */
+function contentLang(subj){
+  const s = SUBJ[subj];
+  if (s.m === "en") return "English";
+  if (s.m === "fl") return LANG_NAME[subj];
+  return "Arabic";
+}
+function explainRule(subj){
+  const s = SUBJ[subj];
+  if (s.m === "ar") return "المادة دي بتتدرس بالعربي في مدارس اللغات، فاشرح بالعربي وبمصطلحات الكتاب العربي.";
+  if (S.lang === "en") return `Explain fully in clear, simple English suitable for the student's age. Any examples in ${contentLang(subj)}.`;
+  if (s.m === "fl") return `الشرح بالعامية المصرية، وكل الأمثلة والقواعد والجمل بالـ ${contentLang(subj)}.`;
+  return "المادة دي بتتدرس بالإنجليزي في مدارس اللغات. اشرح بالعامية المصرية، بس كل المصطلحات العلمية والقوانين والمعادلات وأسماء الوحدات بالإنجليزي زي ما هي في كتاب مدارس اللغات (مثلًا: acceleration مش العجلة، cell membrane مش الغشاء البلازمي). أول مرة يظهر مصطلح صعب اكتب معناه بالعربي بين قوسين.";
+}
+function langSelect(id){
+  return `<select id="${id}" aria-label="لغة الشرح"><option value="mix" ${S.lang==="mix"?"selected":""}>عربي + مصطلحات English</option><option value="en" ${S.lang==="en"?"selected":""}>English only</option></select>`;
+}
+
+/* ---------- Claude, through this app's own server (/api/ask) ---------- */
+function toJpeg(file){
+  return new Promise((resolve, reject) => {
+    const img = new Image(); const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const max = 1568, scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve({ media_type: "image/jpeg", data: c.toDataURL("image/jpeg", 0.85).split(",")[1] });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject({ code: "image_rejected" }); };
+    img.src = url;
+  });
+}
+function parseJSON(text){
+  const tries = [text, (text.match(/```(?:json)?\s*([\s\S]*?)```/) || [])[1]];
+  const a = text.search(/[\[{]/), b = Math.max(text.lastIndexOf("}"), text.lastIndexOf("]"));
+  if (a >= 0 && b > a) tries.push(text.slice(a, b + 1));
+  for (const t of tries) { if (!t) continue; try { return JSON.parse(t); } catch {} }
+  throw { code: "invalid_json", text };
+}
+function makeApi(){
+  async function ask(input, opts = {}){
+    const messages = typeof input === "string" ? [{ role: "user", content: input }] : input.map(m => ({ role: m.role, content: m.content }));
+    const images = opts.images ? await Promise.all([].concat(Array.from(opts.images)).map(toJpeg)) : undefined;
+    let res;
+    try {
+      res = await fetch("/api/ask", { method: "POST", signal: opts.signal,
+        headers: { "content-type": "application/json", "x-access-code": store.get("code", "") },
+        body: JSON.stringify({ messages, images }) });
+    } catch (e) { throw { code: opts.signal?.aborted ? "cancelled" : "offline" }; }
+    if (!res.ok) { const j = await res.json().catch(() => ({})); throw { code: j.error || "upstream_error" }; }
+    const reader = res.body.getReader(), dec = new TextDecoder(); let text = "";
+    try {
+      for (;;) {
+        const { done, value } = await reader.read(); if (done) break;
+        text += dec.decode(value, { stream: true });
+        const k = text.indexOf("\u0000ERR:"); const shown = k >= 0 ? text.slice(0, k) : text;
+        if (shown.trim() && opts.onText) opts.onText({ text: shown });
+      }
+    } catch (e) { throw { code: opts.signal?.aborted ? "cancelled" : "upstream_error", text: text || undefined }; }
+    const k = text.indexOf("\u0000ERR:");
+    if (k >= 0) {
+      const code = text.slice(k + 5).trim(), partial = text.slice(0, k);
+      if (code === "truncated" && partial.trim()) return { text: partial, truncated: true };
+      throw { code, text: code === "refused" ? undefined : (partial || undefined) };
+    }
+    if (!text.trim()) throw { code: "empty_completion" };
+    return { text, truncated: false };
+  }
+  ask.json = async (input, opts = {}) => {
+    const { text } = await ask(input + "\n\nReply with only the JSON value, no other text.", opts);
+    return parseJSON(text);
+  };
+  return ask;
+}
+function openCodeGate(){
+  if ($("#codeGate")) return;
+  const d = document.createElement("div"); d.id = "codeGate";
+  d.style.cssText = "position:fixed;inset:0;z-index:50;background:rgba(10,15,30,.55);display:grid;place-items:center;padding:16px";
+  d.innerHTML = `<form class="sheet ruled" style="max-width:380px;width:100%;display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-size:22px">كود الدخول</h2>
+    <p style="margin:0;color:var(--muted)">المدرس الذكي محتاج الكود اللي إدّتهولك المدرسة. هتكتبه مرة واحدة بس.</p>
+    <input type="text" id="codeInput" autocomplete="off" dir="ltr" aria-label="كود الدخول" value="${esc(store.get("code",""))}">
+    <div class="row"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" id="codeCancel">إلغاء</button></div></form>`;
+  document.body.appendChild(d);
+  $("#codeInput").focus();
+  d.querySelector("form").addEventListener("submit", ev => { ev.preventDefault(); ev.stopPropagation(); store.set("code", $("#codeInput").value.trim()); d.remove(); });
+  $("#codeCancel").addEventListener("click", ev => { ev.stopPropagation(); d.remove(); });
+}
+let sample = makeApi(), imagesOk = true, aiReady = true;
+const AI_ERR = {
+  access:"المدرس الذكي محتاج كود الدخول. اكتبه وجرّب تاني.",
+  offline:"مفيش إنترنت. الملخصات والبطاقات شغالة، والمدرس الذكي محتاج نت.",
+  server_config:"التطبيق لسه مش متظبط (مفتاح الـ API ناقص). كلّم مسؤول التطبيق.",
+  invalid_request:"السؤال أو الصورة كبار أوي. جرّب حاجة أصغر.",
+  rate_limited:"أسئلة كتير ورا بعض. استنى دقيقة وجرّب تاني.",
+  image_rejected:"الصورة دي مش مقبولة. جرّب صورة JPG أو PNG أوضح.",
+  refused:"مقدرش أجاوب على ده. جرّب تصيغ السؤال بشكل تاني.",
+  invalid_json:"الإجابة جت بشكل غلط. دوس جرّب تاني.",
+  prompt_too_large:"النص طويل أوي. ابعت جزء أصغر.",
+  empty_completion:"مفيش رد. جرّب تسأل بشكل أبسط."
+};
+const errText = e => { if (e?.code === "access") openCodeGate(); return AI_ERR[e?.code] || "حصلت مشكلة في الاتصال. جرّب تاني."; };
+function setAIStatus(){
+  const el = $("#aiStatus"); if (!el) return;
+  el.textContent = "المدرس الذكي جاهز ✓ اسأل في أي مادة، وصوّر المسألة لو عايز.";
+}
+
+/* ---------- tiny markdown ---------- */
+function inline(s){ return s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/==(.+?)==/g,"<mark>$1</mark>"); }
+function md(src){
+  const lines = esc(src).split(/\r?\n/); let out = "", list = null;
+  const close = () => { if (list) { out += `</${list}>`; list = null; } };
+  for (let raw of lines) {
+    const l = raw.trim();
+    let m;
+    if (!l) { close(); continue; }
+    if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); out += `<h4 dir="auto">${inline(m[1])}</h4>`; }
+    else if ((m = l.match(/^[-•*]\s+(.*)/))) { if (list!=="ul"){close(); out+="<ul>"; list="ul";} out += `<li dir="auto">${inline(m[1])}</li>`; }
+    else if ((m = l.match(/^\d+[.)]\s+(.*)/))) { if (list!=="ol"){close(); out+="<ol>"; list="ol";} out += `<li dir="auto">${inline(m[1])}</li>`; }
+    else { close(); out += `<p dir="auto">${inline(l)}</p>`; }
+  }
+  close(); return out;
+}
+
+/* ---------- icons + nav ---------- */
+const IC = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  tutor:'<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+  notes:'<path d="M6 3h11l3 3v15H6z"/><path d="M9 9h8M9 13h8M9 17h5"/>',
+  quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/>',
+  cards:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'
+};
+const ROUTES = [["home","الرئيسية"],["tutor","اسأل المدرس"],["notes","الملخصات"],["quiz","اختبر نفسك"],["cards","البطاقات"]];
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+function drawNav(){
+  const r = route();
+  const html = ROUTES.map(([k,n]) => `<a href="#${k}" ${r===k?'aria-current="page"':''}>${svg(k)}<span>${n}</span></a>`).join("");
+  $("#nav").innerHTML = html; $("#tabbar").innerHTML = html;
+}
+const route = () => { const h = location.hash.slice(1); return ROUTES.some(r=>r[0]===h) ? h : "home"; };
+function go(r){ if (location.hash.slice(1)===r) render(); else location.hash = r; }
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+
+/* ---------- views ---------- */
+const mobileBrand = `<div class="mobile-brand"><div class="brand-mark">ذ</div><b style="font-family:var(--display);font-size:22px;color:var(--ink)">ذاكرلي</b></div>`;
+function gradeSelect(id){ return `<select id="${id}" aria-label="الصف الدراسي">${GRADES.map(g=>`<option value="${g.id}" ${g.id===S.grade?"selected":""}>${g.name}</option>`).join("")}</select>`; }
+
+function vHome(){
+  const subs = subjectsFor(S.grade);
+  const dq = SAMPLE_QUIZ.questions[new Date().getDate() % SAMPLE_QUIZ.questions.length];
+  const knownCount = Object.values(S.known).filter(Boolean).length;
+  const done = S.dailyDone === today();
+  return `${mobileBrand}
+  <section class="hero">
+    <div class="sheet ruled">
+      <div class="eyebrow">أهلًا بيك 👋</div>
+      <h1>مذاكرة <span class="u">أسهل</span> لطلبة مدارس اللغات</h1>
+      <p style="color:var(--muted);margin:8px 0 0">Math و Science بالإنجليزي زي كتابك، والعربي والدراسات بالعربي. اسأل المدرس الذكي، صوّر مسألة الواجب، واعمل ملخصات وامتحانات.</p>
+      <div class="row" style="margin-top:14px"><div class="field" style="flex:0 1 220px"><label for="gradeSel">أنا في</label>${gradeSelect("gradeSel")}</div>
+        <div class="field" style="flex:0 1 220px"><label for="langSel">لغة الشرح</label>${langSelect("langSel")}</div></div>
+      <form class="ask-quick" id="quickAsk">
+        <input type="text" id="quickQ" placeholder="e.g. What is the discriminant? / يعني إيه velocity؟" aria-label="سؤالك" dir="auto">
+        <button class="btn" type="submit">اسأل</button>
+      </form>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="stats">
+        <div class="stat"><b id="stVal">${S.streak}</b><span>أيام ورا بعض</span></div>
+        <div class="stat"><b id="xpVal">${S.xp}</b><span>نقطة</span></div>
+        <div class="stat"><b>${knownCount}</b><span>بطاقة حفظتها</span></div>
+      </div>
+      <div class="sheet daily" id="daily">
+        <div class="eyebrow">تحدي النهارده</div>
+        <div dir="auto" style="font-weight:600;margin-top:6px">${esc(dq.q)}</div>
+        <div class="opts">${dq.options.map((o,i)=>`<button class="opt" data-d="${i}" ${done?"disabled":""}><span class="k">${"أبجد"[i]}</span><span dir="auto">${esc(o)}</span></button>`).join("")}</div>
+        <div id="dailyWhy"></div>
+      </div>
+    </div>
+  </section>
+  <section class="view" style="gap:12px">
+    <h2 style="font-size:22px">مواد ${esc(gradeName(S.grade))}</h2>
+    <div class="subjects">${subs.map(k=>`<button class="subject" data-subj="${k}"><i>${SUBJ[k].i}</i><span>${SUBJ[k].n}</span></button>`).join("")}</div>
+  </section>
+  <section class="view" style="gap:12px">
+    <div class="page-head"><h2 style="font-size:22px">ملخصات مقترحة</h2><a href="#notes" class="btn ghost sm">كل الملخصات</a></div>
+    <div class="notes-grid">${allNotes().slice(0,3).map(noteCard).join("")}</div>
+  </section>`;
+}
+
+function noteCard(n){
+  const plain = n.body.replace(/[#*`=]/g,"").replace(/\n+/g," ");
+  return `<button class="note-card" data-note="${esc(n.id)}">
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(SUBJ[n.subj]?.n||n.subj)}</span><span class="tag" style="background:transparent;border:1px solid var(--line);color:var(--muted)">${esc(n.grade)}</span>${n.example?'<span class="tag example">مثال</span>':''}</div>
+    <h3 dir="auto">${esc(n.title)}</h3><p dir="auto">${esc(plain)}</p></button>`;
+}
+
+function vNotes(){
+  if (S.openNote) {
+    const n = allNotes().find(x=>x.id===S.openNote);
+    if (n) return `${mobileBrand}<div class="reader">
+      <div><button class="btn ghost sm" id="backNotes">→ رجوع للملخصات</button></div>
+      <article class="sheet ruled">
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">${esc(SUBJ[n.subj]?.n||n.subj)}</span><span class="tag" style="background:transparent;border:1px solid var(--line);color:var(--muted)">${esc(n.grade)}</span>${n.example?'<span class="tag example">ملخص مثال</span>':''}</div>
+        <h1 dir="auto" style="font-size:28px;margin:10px 0 6px">${esc(n.title)}</h1>
+        ${sayButton("note:"+n.id, "🔊 اسمع الملخص")}
+        <div class="prose">${md(n.body)}</div>
+      </article>
+      <div class="row">
+        <button class="btn" data-deck="${esc(n.id)}">ذاكر بالبطاقات (${n.cards?.length||0})</button>
+        <button class="btn ghost" data-askabout="${esc(n.id)}">اسأل المدرس عن الدرس ده</button>
+        ${n.example?"":`<button class="btn ghost" data-del="${esc(n.id)}">امسح الملخص</button>`}
+      </div></div>`;
+    S.openNote = null;
+  }
+  const subs = [...new Set(allNotes().map(n=>n.subj))];
+  const list = allNotes().filter(n => S.noteFilter==="all" || n.subj===S.noteFilter);
+  return `${mobileBrand}
+  <div class="page-head"><div><h1>الملخصات</h1><p>ملخصات مختصرة على قد المنهج، ومعاها بطاقات للمراجعة.</p></div></div>
+  <section class="sheet ruled">
+    <h2 style="font-size:20px">لخّصلي درس</h2>
+    <p style="color:var(--muted);margin:4px 0 12px;font-size:14px">اكتب اسم الدرس أو الصق كلام الكتاب، والمدرس الذكي يعملك ملخص وبطاقات.</p>
+    <form id="sumForm" class="view" style="gap:12px">
+      <div class="row">
+        <div class="field"><label for="sumSubj">المادة</label><select id="sumSubj">${subjectsFor(S.grade).map(k=>`<option value="${k}">${SUBJ[k].n}</option>`).join("")}</select></div>
+        <div class="field"><label for="sumGrade">الصف</label>${gradeSelect("sumGrade")}</div>
+      </div>
+      <div class="field"><label for="sumText">الدرس</label><textarea id="sumText" placeholder="مثلًا: التمثيل الضوئي – أو الصق فقرة من الكتاب"></textarea></div>
+      <div class="row"><button class="btn" id="sumBtn" type="submit">اعمل الملخص</button><span id="sumMsg" class="typing"></span></div>
+    </form>
+  </section>
+  <div class="chips" role="group" aria-label="فلترة حسب المادة">
+    <button class="chip" data-filter="all" aria-pressed="${S.noteFilter==="all"}">الكل</button>
+    ${subs.map(k=>`<button class="chip" data-filter="${k}" aria-pressed="${S.noteFilter===k}">${esc(SUBJ[k]?.n||k)}</button>`).join("")}
+  </div>
+  <div class="notes-grid">${list.length ? list.map(noteCard).join("") : '<div class="notice">مفيش ملخصات للمادة دي لسه. اعمل واحد من فوق.</div>'}</div>`;
+}
+
+function vTutor(){
+  const subs = subjectsFor(S.grade);
+  if (!S.tutorSubj || !subs.includes(S.tutorSubj)) S.tutorSubj = subs[0];
+  const modes = [["explain","اشرحلي","شرح بسيط بأمثلة من الحياة"],["steps","حل خطوة بخطوة","حل كامل مع سبب كل خطوة"],["hint","تلميح بس","يوجّهك من غير ما يحل عنك"]];
+  return `${mobileBrand}
+  <div class="page-head"><div><h1>اسأل المدرس</h1><p>اكتب سؤالك أو صوّر مسألة الواجب. الشرح بالعامية وعلى قد منهجك.</p></div>
+    <div class="row"><div class="field" style="flex:0 1 160px"><label for="tGrade">الصف</label>${gradeSelect("tGrade")}</div>
+    ${SUBJ[S.tutorSubj].m==="ar" ? "" : `<div class="field" style="flex:0 1 200px"><label for="tLang">لغة الشرح</label>${langSelect("tLang")}</div>`}
+    <div class="field" style="flex:0 1 160px"><label for="tSubj">المادة</label><select id="tSubj">${subs.map(k=>`<option value="${k}" ${k===S.tutorSubj?"selected":""}>${SUBJ[k].n}</option>`).join("")}</select></div></div>
+  </div>
+  ${aiReady?"":'<div class="notice" data-kind="warn">المدرس الذكي بيشتغل لما الصفحة تتفتح جوه Claude. هنا تقدر تشوف شكله بس.</div>'}
+  <div class="tutor">
+    <section class="sheet">
+      <div class="chat" id="chat" aria-live="polite">${S.turns.length ? "" : `<div class="msg ai"><div class="who">المدرس</div><div class="prose"><p>أهلًا! أنا مدرسك في <strong>${esc(SUBJ[S.tutorSubj].n)}</strong> لـ${esc(gradeName(S.grade))}. اسألني في أي حاجة مش فاهمها، أو ابعتلي صورة المسألة.</p></div></div>`}</div>
+      <form class="composer" id="composer">
+        <textarea id="tq" dir="auto" placeholder="اكتب سؤالك هنا… / Type your question…" aria-label="سؤالك"></textarea>
+        <div class="bar">
+          <button class="btn" type="submit" id="sendBtn">ابعت</button>
+          <button class="btn ghost" type="button" id="stopBtn" hidden>وقّف</button>
+          ${imagesOk?`<label class="btn ghost" for="tImg" style="cursor:pointer">📷 صورة المسألة</label><input type="file" id="tImg" accept="image/*" hidden>`:""}
+          <span class="attach" id="attach"></span>
+          <button class="btn ghost sm" type="button" id="clearChat" style="margin-inline-start:auto">محادثة جديدة</button>
+        </div>
+      </form>
+    </section>
+    <aside class="modes" aria-label="طريقة الشرح">
+      ${modes.map(([k,n,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${S.mode===k}"><div><b>${n}</b><span>${d}</span></div></button>`).join("")}
+      <div class="voice-box">
+        <b>🔊 الشرح الصوتي</b>
+        <label><input type="checkbox" id="autoSay" ${S.autoSay?"checked":""}> اقرا رد المدرس بصوت تلقائي</label>
+        <label>السرعة <select id="rateSel" style="width:auto;padding:4px 8px">${[[0.8,"أبطأ"],[1,"عادي"],[1.2,"أسرع"]].map(([v,n])=>`<option value="${v}" ${Number(S.rate)===v?"selected":""}>${n}</option>`).join("")}</select></label>
+        ${!Voice.ok ? '<span style="color:var(--bad)">المتصفح ده مش بيدعم الصوت. جرّب Chrome أو Safari.</span>' : Voice.hasAr() ? "" : '<span style="color:var(--muted)">لو العربي مش بيتقري، نزّل صوت عربي من إعدادات الكلام في الموبايل أو الكمبيوتر.</span>'}
+      </div>
+    </aside>
+  </div>`;
+}
+
+function vQuiz(){
+  const head = `${mobileBrand}<div class="page-head"><div><h1>اختبر نفسك</h1><p>أسئلة اختيار من متعدد بنفس شكل امتحانات المدرسة، ومع كل إجابة شرح.</p></div></div>`;
+  if (!S.quiz) return head + `
+  <section class="sheet ruled">
+    <form id="quizForm" class="view" style="gap:12px">
+      <div class="row">
+        <div class="field"><label for="qSubj">المادة</label><select id="qSubj">${subjectsFor(S.grade).map(k=>`<option value="${k}">${SUBJ[k].n}</option>`).join("")}</select></div>
+        <div class="field"><label for="qGrade">الصف</label>${gradeSelect("qGrade")}</div>
+        <div class="field"><label for="qLevel">المستوى</label><select id="qLevel"><option value="سهل">سهل</option><option value="متوسط" selected>متوسط</option><option value="صعب (مستوى أوائل)">صعب</option></select></div>
+      </div>
+      <div class="field"><label for="qTopic">الدرس أو الوحدة</label><input type="text" id="qTopic" placeholder="مثلًا: الحركة في خط مستقيم"></div>
+      <div class="row"><button class="btn" type="submit" id="qBtn" ${aiReady?"":"disabled"}>اعمل 5 أسئلة</button>
+      <button class="btn ghost" type="button" id="sampleQuiz">جرّب اختبار مثال</button><span id="qMsg" class="typing"></span></div>
+    </form>
+  </section>`;
+  const Q = S.quiz.questions;
+  if (S.qi >= Q.length) return head + `<section class="sheet ruled" style="text-align:center">
+    <div class="eyebrow">النتيجة</div><div class="score">${S.qScore} / ${Q.length}</div>
+    <p>${S.qScore===Q.length?"ممتاز! كده انت جاهز للامتحان.":S.qScore>=Q.length/2?"كويس جدًا، راجع الأسئلة اللي غلطت فيها.":"محتاج تراجع الدرس تاني. اسأل المدرس عن اللي مش واضح."}</p>
+    <div class="row" style="justify-content:center"><button class="btn" id="newQuiz">اختبار جديد</button><a class="btn ghost" href="#tutor">اسأل المدرس</a></div></section>`;
+  const q = Q[S.qi];
+  return head + `<section class="sheet ruled">
+    <div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted)"><span>${esc(S.quiz.topic||"")} ${S.quiz.example?'<span class="tag example">مثال</span>':""}</span><span>سؤال ${S.qi+1} من ${Q.length}</span></div>
+    <div class="progress" style="margin-top:8px"><div style="width:${(S.qi/Q.length)*100}%"></div></div>
+    <div class="q-text" dir="auto">${esc(q.q)}</div>
+    <div style="margin:-8px 0 12px">${sayButton("q", "🔊 اسمع السؤال")}</div>
+    <div style="display:grid;gap:8px">${q.options.map((o,i)=>`<button class="opt" data-a="${i}"><span class="k">${"أبجد"[i]}</span><span dir="auto">${esc(o)}</span></button>`).join("")}</div>
+    <div id="qWhy"></div>
+  </section>`;
+}
+
+function vCards(){
+  const notes = allNotes().filter(n=>n.cards?.length);
+  if (!notes.find(n=>n.id===S.deck)) S.deck = notes[0]?.id;
+  const n = notes.find(x=>x.id===S.deck);
+  const c = n.cards[S.ci % n.cards.length];
+  const key = n.id+":"+(S.ci % n.cards.length);
+  const known = n.cards.filter((_,i)=>S.known[n.id+":"+i]).length;
+  return `${mobileBrand}
+  <div class="page-head"><div><h1>البطاقات</h1><p>دوس على البطاقة تقلبها. علّم اللي حفظته وكمّل.</p></div>
+    <div class="field" style="flex:0 1 260px;min-width:200px"><label for="deckSel">المجموعة</label><select id="deckSel">${notes.map(x=>`<option value="${esc(x.id)}" ${x.id===S.deck?"selected":""}>${esc(x.title)}</option>`).join("")}</select></div></div>
+  <section class="sheet ruled view" style="gap:16px;max-width:620px;width:100%;margin-inline:auto">
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span>بطاقة ${(S.ci % n.cards.length)+1} من ${n.cards.length}</span><span>حفظت ${known} من ${n.cards.length}</span></div>
+    <div class="progress"><div style="width:${known/n.cards.length*100}%;background:var(--ok)"></div></div>
+    <div class="flash ${S.flipped?"flipped":""}" id="flash" role="button" tabindex="0" aria-label="اقلب البطاقة">
+      <div class="flash-inner">
+        <div class="face"><small>السؤال</small><div class="big" dir="auto">${esc(c[0])}</div>${S.known[key]?'<span class="tag" style="background:var(--ok-soft);color:var(--ok)">محفوظة ✓</span>':""}</div>
+        <div class="face back"><small>الإجابة</small><div class="big" dir="auto">${esc(c[1])}</div></div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:center">
+      ${sayButton("card", "🔊 اسمع")}
+      <button class="btn ghost" id="cardAgain">لسه 🔁</button>
+      <button class="btn" id="cardKnown">حفظتها ✓</button>
+    </div>
+  </section>`;
+}
+
+function render(){
+  Voice.stop();
+  drawNav(); setAIStatus();
+  const r = route();
+  $("#main").innerHTML = {home:vHome, tutor:vTutor, notes:vNotes, quiz:vQuiz, cards:vCards}[r]();
+  if (r==="tutor") drawChat();
+}
+
+/* ---------- tutor logic ---------- */
+let ctl = null, pendingImg = null;
+function tutorRules(){
+  const subj = SUBJ[S.tutorSubj].n, grade = gradeName(S.grade);
+  const mode = {
+    explain:"اشرح الفكرة ببساطة وبمثال من حياة الطالب في مصر، وبعدين وضّح إزاي تتطبق.",
+    steps:"حل المسألة خطوة بخطوة، رقّم الخطوات، وقول سبب كل خطوة، وفي الآخر اكتب الإجابة النهائية بوضوح.",
+    hint:"متحلّش المسألة. ادّي الطالب تلميح واحد أو اتنين وسؤال يوجّهه للخطوة الجاية، وشجّعه يكمل لوحده."
+  }[S.mode];
+  return `أنت مدرس خصوصي مصري صبور وودود في تطبيق مذاكرة اسمه "ذاكرلي" لطلبة مدارس اللغات في مصر. الطالب في ${grade} في مدرسة لغات، والمادة ${subj}، والمنهج هو منهج وزارة التربية والتعليم المصرية لمدارس اللغات (الرياضيات والعلوم بتتدرس بالإنجليزي، والإنجليزي مستوى متقدم، وفيه لغة أجنبية تانية).
+- ${explainRule(S.tutorSubj)}
+- ${mode}
+- متستخدمش LaTeX. اكتب المعادلات نص عادي زي x² و √ و ÷، وحط المعادلات بين علامتي \` \`.
+- استخدم **عريض** للكلمات المهمة، وقوائم قصيرة. خلي الرد مختصر ومركّز.
+- لو الطالب بعت صورة، اقرا المسألة منها الأول واكتبها، ولو مش واضحة قول كده.
+- لو السؤال بره المذاكرة، رجّعه بلطف للمذاكرة.
+- اختم بسؤال صغير تتأكد بيه إن الطالب فهم.`;
+}
+function drawChat(){
+  const chat = $("#chat"); if (!chat || !S.turns.length) return;
+  chat.innerHTML = S.turns.map((t, i) => t.role==="user"
+    ? `<div class="msg me"><div class="who" style="color:rgba(255,255,255,.75)">انت</div>${t.img?`<img src="${t.img}" alt="صورة المسألة">`:""}<div class="prose">${md(t.content)}</div></div>`
+    : `<div class="msg ai"><div class="who">المدرس</div><div class="prose">${md(t.content)}</div>${sayButton("chat:"+i, "🔊 اسمع الشرح")}</div>`).join("");
+  chat.scrollTop = chat.scrollHeight;
+}
+async function askTutor(text){
+  text = text.trim(); if (!text && !pendingImg) return;
+  const img = pendingImg; pendingImg = null;
+  const userTurn = {role:"user", content: text || "حل المسألة اللي في الصورة.", img: img ? URL.createObjectURL(img) : null};
+  S.turns.push(userTurn); drawChat();
+  const chat = $("#chat");
+  const bubble = document.createElement("div"); bubble.className = "msg ai";
+  bubble.innerHTML = `<div class="who">المدرس</div><div class="prose typing">بيفكر…</div>`;
+  chat.appendChild(bubble); chat.scrollTop = chat.scrollHeight;
+  const body = bubble.querySelector(".prose");
+  if (!sample) { body.classList.remove("typing"); body.innerHTML = md("المدرس الذكي مش متاح هنا. افتح الصفحة جوه **Claude** وهو هيجاوبك على طول."); S.turns.pop(); return; }
+  const send = $("#sendBtn"), stop = $("#stopBtn");
+  if (send) send.disabled = true; if (stop) stop.hidden = false;
+  ctl = new AbortController();
+  const history = S.turns.slice(-12).map(t => ({role:t.role, content: t.role==="user" && t.img && t !== userTurn ? t.content + " (كان معاها صورة)" : t.content}));
+  if (history[0].role !== "user") history.shift();
+  try {
+    const opts = {cache:false, signal:ctl.signal, onText:({text}) => { body.classList.remove("typing"); body.innerHTML = md(text); chat.scrollTop = chat.scrollHeight; }};
+    if (img) opts.images = [img];
+    const {text: ans} = await sample([{role:"user", content: tutorRules()}, ...history], opts);
+    S.turns.push({role:"assistant", content: ans}); addXP(5);
+    drawChat();
+    if (S.autoSay) { const btns = document.querySelectorAll("#chat .say"); const last = btns[btns.length-1]; if (last) Voice.speak(ans, last); }
+  } catch (e) {
+    body.classList.remove("typing");
+    if (!e?.text) body.innerHTML = "";
+    if (e?.text) { body.innerHTML = md(e.text); S.turns.push({role:"assistant", content:e.text}); }
+    if (e?.code !== "cancelled") { const n = document.createElement("div"); n.className="notice"; n.dataset.kind="warn"; n.style.marginTop="8px"; n.textContent = errText(e); bubble.appendChild(n); }
+    if (!e?.text) S.turns.pop();
+  } finally {
+    if (send) send.disabled = false; if (stop) stop.hidden = true; const a=$("#attach"); if(a) a.innerHTML="";
+  }
+}
+
+/* ---------- quiz logic ---------- */
+async function makeQuiz(subj, grade, level, topic){
+  const msg = $("#qMsg"), btn = $("#qBtn");
+  btn.disabled = true; msg.textContent = "بيجهّز الأسئلة… ممكن ياخد دقيقة";
+  const whyLang = SUBJ[subj].m === "ar" ? "بالعربي" : S.lang === "en" ? "in English" : "بالعامية المصرية مع المصطلحات بالـ " + contentLang(subj);
+  try {
+    const data = await sample.json(`اكتب 5 أسئلة اختيار من متعدد في مادة ${SUBJ[subj].n} لطالب ${gradeName(grade)} في مدرسة لغات مصرية، حسب منهج وزارة التربية والتعليم لمدارس اللغات.
+الدرس: ${topic || "أي درس مهم من منهج الترم"}. المستوى: ${level}.
+الأسئلة بنفس أسلوب امتحانات مدارس اللغات في مصر. اكتب الأسئلة والاختيارات بالـ ${contentLang(subj)} زي الكتاب والامتحان، واكتب الشرح (why) ${whyLang}.
+بدون LaTeX. لكل سؤال 4 اختيارات وواحد بس صح.
+رد بـ JSON بس بالشكل ده:
+{"questions":[{"q":"نص السؤال","options":["أ","ب","ج","د"],"answer":0,"why":"شرح قصير ليه دي الإجابة"}]}`, {modelTier:"default", cache:false});
+    const qs = (data?.questions||[]).filter(q => q && q.q && Array.isArray(q.options) && q.options.length===4 && Number.isInteger(q.answer) && q.answer>=0 && q.answer<4);
+    if (!qs.length) throw {code:"invalid_json"};
+    S.quiz = {subj, topic: topic || SUBJ[subj].n, questions: qs}; S.qi = 0; S.qScore = 0; render();
+  } catch (e) {
+    msg.textContent = errText(e); btn.disabled = false;
+  }
+}
+
+/* ---------- summary logic ---------- */
+async function makeSummary(subj, grade, text){
+  const msg = $("#sumMsg"), btn = $("#sumBtn");
+  if (!sample) { msg.textContent = "الملخص الذكي بيشتغل لما تفتح الصفحة جوه Claude."; return; }
+  btn.disabled = true; msg.textContent = "بيلخّص الدرس…";
+  try {
+    const data = await sample.json(`لخّص الدرس ده لطالب ${gradeName(grade)} في مدرسة لغات مصرية، مادة ${SUBJ[subj].n}، حسب منهج مدارس اللغات.
+الدرس (عنوان أو نص من الكتاب):
+"""${text.slice(0,8000)}"""
+لغة الملخص: ${explainRule(subj)}
+العنوان والبطاقات بالـ ${contentLang(subj)} زي الكتاب. اكتب ملخص مركّز بعناوين فرعية تبدأ بـ ### ونقاط تبدأ بـ - و **عريض** للمهم، والمعادلات بين \` \`، بدون LaTeX، وفي الآخر قسم "### خلي بالك" فيه أكتر غلطات الطلبة.
+واعمل من 4 لـ 6 بطاقات مراجعة (سؤال قصير وإجابة قصيرة).
+رد بـ JSON بس: {"title":"عنوان الدرس","body":"الملخص","cards":[["سؤال","إجابة"]]}`, {cache:false});
+    if (!data?.title || !data?.body) throw {code:"invalid_json"};
+    const note = {id:"u"+Date.now(), subj, grade: gradeName(grade), title:String(data.title), body:String(data.body),
+      cards:(Array.isArray(data.cards)?data.cards:[]).filter(c=>Array.isArray(c)&&c.length>=2).map(c=>[String(c[0]),String(c[1])])};
+    S.userNotes.unshift(note); store.set("notes", S.userNotes); addXP(10);
+    S.openNote = note.id; render();
+  } catch (e) { msg.textContent = errText(e); btn.disabled = false; }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (["gradeSel","tGrade","qGrade","sumGrade"].includes(t.id)) {
+    S.grade = t.value; store.set("grade", S.grade);
+    if (t.id==="gradeSel" || t.id==="tGrade") render();
+    if (t.id==="qGrade"||t.id==="sumGrade") { const sel = t.id==="qGrade"?$("#qSubj"):$("#sumSubj"); sel.innerHTML = subjectsFor(S.grade).map(k=>`<option value="${k}">${SUBJ[k].n}</option>`).join(""); }
+  }
+  if (t.id==="autoSay") { S.autoSay = t.checked; store.set("autoSay", S.autoSay); }
+  if (t.id==="rateSel") { S.rate = Number(t.value); store.set("rate", S.rate); }
+  if (t.id==="langSel" || t.id==="tLang") { S.lang = t.value; store.set("lang", S.lang); }
+  if (t.id==="tSubj") { S.tutorSubj = t.value; S.turns = []; render(); }
+  if (t.id==="deckSel") { S.deck = t.value; S.ci = 0; S.flipped = false; render(); }
+  if (t.id==="tImg" && t.files[0]) {
+    pendingImg = t.files[0];
+    $("#attach").innerHTML = `<img alt="" src="${URL.createObjectURL(pendingImg)}"> الصورة جاهزة`;
+  }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  const id = e.target.id;
+  if (id==="quickAsk") { const q = $("#quickQ").value; if (!q.trim()) return; S.turns = []; go("tutor"); setTimeout(()=>askTutor(q), 30); }
+  if (id==="composer") { const ta = $("#tq"); const q = ta.value; ta.value = ""; askTutor(q); }
+  if (id==="quizForm") makeQuiz($("#qSubj").value, $("#qGrade").value, $("#qLevel").value, $("#qTopic").value.trim());
+  if (id==="sumForm") { const t = $("#sumText").value.trim(); if (!t) { $("#sumMsg").textContent = "اكتب اسم الدرس الأول."; return; } makeSummary($("#sumSubj").value, $("#sumGrade").value, t); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.id==="tq" && e.key==="Enter" && !e.shiftKey) { e.preventDefault(); $("#composer").requestSubmit(); }
+  if (e.target.id==="flash" && (e.key===" "||e.key==="Enter")) { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,[role=button]"); if (!b) return;
+  const d = b.dataset;
+  if (d.say) { toggleSay(b); return; }
+  if (d.subj) { S.noteFilter = allNotes().some(n=>n.subj===d.subj) ? d.subj : "all"; S.tutorSubj = d.subj; go(allNotes().some(n=>n.subj===d.subj) ? "notes" : "tutor"); }
+  else if (d.note) { S.openNote = d.note; go("notes"); window.scrollTo(0,0); }
+  else if (b.id==="backNotes") { S.openNote = null; render(); }
+  else if (d.filter) { S.noteFilter = d.filter; render(); }
+  else if (d.deck) { S.deck = d.deck; S.ci = 0; S.flipped = false; go("cards"); }
+  else if (d.askabout) { const n = allNotes().find(x=>x.id===d.askabout); S.tutorSubj = n.subj; S.turns = []; go("tutor"); setTimeout(()=>{ const ta=$("#tq"); if(ta){ ta.value = `عندي سؤال في درس "${n.title}": `; ta.focus(); } }, 30); }
+  else if (d.del) { S.userNotes = S.userNotes.filter(n=>n.id!==d.del); store.set("notes",S.userNotes); S.openNote=null; render(); }
+  else if (d.mode) { S.mode = d.mode; document.querySelectorAll(".mode").forEach(m=>m.setAttribute("aria-pressed", m.dataset.mode===S.mode)); }
+  else if (b.id==="stopBtn") ctl?.abort();
+  else if (b.id==="clearChat") { S.turns = []; render(); }
+  else if (d.d !== undefined) {
+    const dq = SAMPLE_QUIZ.questions[new Date().getDate() % SAMPLE_QUIZ.questions.length];
+    const i = +d.d; const opts = document.querySelectorAll("#daily .opt");
+    opts.forEach((o,j)=>{ o.disabled = true; if (j===dq.answer) o.classList.add("right"); else if (j===i) o.classList.add("wrong"); });
+    $("#dailyWhy").innerHTML = `<div class="why">${i===dq.answer?"✓ صح! +10 نقط. ":"✗ "}${esc(dq.why)}</div>`;
+    if (i===dq.answer) addXP(10); else touchStreak();
+    S.dailyDone = today(); store.set("dailyDone", S.dailyDone);
+  }
+  else if (d.a !== undefined && !S.qAnswered) {
+    const q = S.quiz.questions[S.qi]; const i = +d.a; S.qAnswered = true;
+    document.querySelectorAll(".opt[data-a]").forEach((o,j)=>{ o.disabled = true; if (j===q.answer) o.classList.add("right"); else if (j===i) o.classList.add("wrong"); });
+    if (i===q.answer) { S.qScore++; addXP(10); }
+    $("#qWhy").innerHTML = `<div class="why">${i===q.answer?"✓ إجابة صح.":"✗ الإجابة الصح: "+esc(q.options[q.answer])+"."} ${esc(q.why||"")}</div>
+      <div style="margin-top:12px"><button class="btn" id="nextQ">${S.qi+1<S.quiz.questions.length?"السؤال اللي بعده":"شوف النتيجة"}</button></div>`;
+  }
+  else if (b.id==="nextQ") { S.qi++; S.qAnswered = false; render(); }
+  else if (b.id==="sampleQuiz") { S.quiz = SAMPLE_QUIZ; S.qi = 0; S.qScore = 0; S.qAnswered = false; render(); }
+  else if (b.id==="newQuiz") { S.quiz = null; S.qAnswered = false; render(); }
+  else if (b.id==="flash") { S.flipped = !S.flipped; b.classList.toggle("flipped", S.flipped); }
+  else if (b.id==="cardKnown" || b.id==="cardAgain") {
+    const n = allNotes().find(x=>x.id===S.deck); const idx = S.ci % n.cards.length;
+    if (b.id==="cardKnown") { if (!S.known[n.id+":"+idx]) addXP(2); S.known[n.id+":"+idx] = true; }
+    else S.known[n.id+":"+idx] = false;
+    store.set("known", S.known); S.ci = (idx+1) % n.cards.length; S.flipped = false; render();
+  }
+});
+
+render();
+})();
+</script>
+<script src="/app-shell.js"></script>
+</body>
+</html>
